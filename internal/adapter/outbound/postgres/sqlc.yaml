@@ -1,0 +1,22 @@
+version: "2"
+sql:
+  - engine: "postgresql"
+    queries:
+      - "query/user.sql"
+      - "query/session_device.sql"
+      - "query/social_account.sql"
+    schema:
+      - "../../../../migrations/20260404000001_create_users.up.sql"
+      - "../../../../migrations/20260404000002_create_session_devices.up.sql"
+      - "../../../../migrations/20260405000004_add_user_address.up.sql"
+      - "../../../../migrations/20260410000005_create_admin_users.up.sql"
+      - "../../../../migrations/20260410000006_create_rbac_tables.up.sql"
+      - "../../../../migrations/20260414000009_create_user_social_accounts.up.sql"
+    gen:
+      go:
+        package: "pgdb"
+        out: "generated"
+        sql_package: "pgx/v5"
+        emit_json_tags: false
+        emit_db_tags: false
+        emit_exact_table_names: false

@@ -1,0 +1,12 @@
+# Build artifacts
+/bin/
+*.exe
+
+# IDE
+.idea/
+.vscode/
+
+# Go test cache
+*.test
+/.claude
+/docs

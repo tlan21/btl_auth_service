@@ -1,0 +1,1 @@
+ALTER TABLE session_devices ADD COLUMN IF NOT EXISTS device_platform SMALLINT NOT NULL DEFAULT 0;

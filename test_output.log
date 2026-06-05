@@ -1,0 +1,31 @@
+?   	auth_service_tryon/internal/domain	[no test files]
+=== RUN   TestNewUserAccount_ValidPhone
+--- PASS: TestNewUserAccount_ValidPhone (0.00s)
+=== RUN   TestNewUserAccount_InvalidPhone
+--- PASS: TestNewUserAccount_InvalidPhone (0.00s)
+=== RUN   TestCanRequestOTP_ActiveUser
+--- PASS: TestCanRequestOTP_ActiveUser (0.00s)
+=== RUN   TestCanRequestOTP_SuspendedUser
+--- PASS: TestCanRequestOTP_SuspendedUser (0.00s)
+=== RUN   TestValidateOTP_Correct
+--- PASS: TestValidateOTP_Correct (0.00s)
+=== RUN   TestValidateOTP_WrongCode
+--- PASS: TestValidateOTP_WrongCode (0.00s)
+=== RUN   TestValidateOTP_Expired
+--- PASS: TestValidateOTP_Expired (0.00s)
+=== RUN   TestValidateOTP_RetryExceeded
+--- PASS: TestValidateOTP_RetryExceeded (0.00s)
+=== RUN   TestClearOTP
+--- PASS: TestClearOTP (0.00s)
+PASS
+ok  	auth_service_tryon/internal/domain/entity	(cached)
+=== RUN   TestNormalizePhone_Vietnamese0Prefix
+--- PASS: TestNormalizePhone_Vietnamese0Prefix (0.00s)
+=== RUN   TestNormalizePhone_Already84Prefix
+--- PASS: TestNormalizePhone_Already84Prefix (0.00s)
+=== RUN   TestNormalizePhone_InvalidFormat
+--- PASS: TestNormalizePhone_InvalidFormat (0.00s)
+=== RUN   TestNormalizePhone_EmptyString
+--- PASS: TestNormalizePhone_EmptyString (0.00s)
+PASS
+ok  	auth_service_tryon/internal/domain/valueobject	(cached)

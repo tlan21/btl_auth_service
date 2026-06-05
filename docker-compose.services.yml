@@ -1,0 +1,56 @@
+networks:
+  infra_net:
+    external: true
+    name: auth_service_tryon_infra_net
+
+services:
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: auth-service:latest
+    container_name: auth-service
+    restart: unless-stopped
+    networks:
+      - infra_net
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./config/keys:/app/config/keys:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  gateway:
+    build:
+      context: ../gateway
+      dockerfile: Dockerfile
+    image: api-gateway:latest
+    container_name: api-gateway
+    restart: unless-stopped
+    networks:
+      - infra_net
+    ports:
+      - "8000:8000"
+    environment:
+      GATEWAY_PORT: "8000"
+      AUTH_SERVICE_URL: "http://auth-service:8080"
+      PUBLIC_KEY_PATH: "/app/config/keys/public.pem"
+    volumes:
+      - ./config/keys:/app/config/keys:ro
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

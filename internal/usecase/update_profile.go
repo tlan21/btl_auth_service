@@ -45,10 +45,8 @@ func (uc *UpdateProfile) Execute(ctx context.Context, req dto.UpdateProfileReque
 		return nil, err
 	}
 
-	if user.Phone() != "" {
-		if err := uc.cacheRepo.InvalidateUser(ctx, user.Phone()); err != nil {
-			uc.log.Error(fn, "cache invalidate failed", "request_id", req.RequestID, "user_id", req.UserID)
-		}
+	if err := uc.cacheRepo.InvalidateUser(ctx, user.ID()); err != nil {
+		uc.log.Error(fn, "cache invalidate failed", "request_id", req.RequestID, "user_id", req.UserID)
 	}
 
 	uc.log.Info(fn, "done", req.RequestID, "user_id", req.UserID)

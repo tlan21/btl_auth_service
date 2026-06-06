@@ -29,14 +29,12 @@ func (uc *GetUserProfile) Execute(ctx context.Context, req dto.GetUserProfileReq
 
 	uc.log.Info(fn, "start", req.RequestID, "user_id", req.UserID)
 
-	if req.Phone != "" {
-		cached, err := uc.cacheRepo.GetUser(ctx, req.Phone)
-		if err != nil {
-			uc.log.Error(fn, "cache lookup failed", "request_id", req.RequestID, "user_id", req.UserID)
-		} else if cached != nil && cached.ID() == req.UserID && !cached.CreatedAt().IsZero() {
-			uc.log.Info(fn, "cache_hit", req.RequestID, "user_id", req.UserID)
-			return toGetUserProfileResponse(cached), nil
-		}
+	cached, err := uc.cacheRepo.GetUser(ctx, req.UserID)
+	if err != nil {
+		uc.log.Error(fn, "cache lookup failed", "request_id", req.RequestID, "user_id", req.UserID)
+	} else if cached != nil && !cached.CreatedAt().IsZero() {
+		uc.log.Info(fn, "cache_hit", req.RequestID, "user_id", req.UserID)
+		return toGetUserProfileResponse(cached), nil
 	}
 
 	user, err := uc.userRepo.GetByID(ctx, req.UserID)

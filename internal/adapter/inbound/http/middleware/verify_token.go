@@ -1,6 +1,7 @@
 package middleware
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/gofiber/fiber/v2"
@@ -22,6 +23,8 @@ const (
 // 2. Checks Redis to ensure the token has not been revoked (rule: immediate revocation)
 func VerifyToken(tokenMgr *pkgjwt.TokenManager, tokenRepo outbound.TokenRepository) fiber.Handler {
 	return func(c *fiber.Ctx) error {
+	fmt.Println("Initializing VerifyToken middleware with RS256 and Redis revocation check")
+
 		auth := c.Get("Authorization")
 		if auth == "" || !strings.HasPrefix(auth, "Bearer ") {
 			return response.Unauthorized(c, "missing or invalid authorization header")

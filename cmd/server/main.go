@@ -60,7 +60,6 @@ func main() {
 
 	cacheRepo := redisadapter.NewUserCacheRepo(rdb)
 	signKeyRepo := redisadapter.NewSignKeyRepo(rdb)
-	rateLimiter := redisadapter.NewRateLimiterRepo(rdb)
 	tokenRepo := redisadapter.NewTokenRepo(rdbToken)
 
 	// --- Use Cases ---
@@ -78,7 +77,7 @@ func main() {
 	)
 	forgotPasswordUC := usecase.NewForgotPassword(userRepo, signKeyRepo, log)
 	resetPasswordUC := usecase.NewResetPassword(
-		userRepo, cacheRepo, signKeyRepo, tokenRepo, sessionDeviceRepo, rateLimiter, log, cfg.ResetPasswordRateLimit,
+		userRepo, cacheRepo, signKeyRepo, tokenRepo, sessionDeviceRepo, log,
 	)
 	refreshTokenUC := usecase.NewRefreshToken(tokenRepo, sessionDeviceRepo, tokenMgr, log)
 	logoutUC := usecase.NewLogout(tokenRepo, sessionDeviceRepo, tokenMgr, log)

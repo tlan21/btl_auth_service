@@ -33,7 +33,6 @@ type ResetPasswordRequest struct {
 	UserID      int64
 	NewPassword string
 	SignKey     string
-	IP          string
 	RequestID   string
 }
 

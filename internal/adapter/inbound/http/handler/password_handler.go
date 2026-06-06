@@ -69,7 +69,6 @@ func (h *PasswordHandler) ResetPassword(c *fiber.Ctx) error {
 		UserID:      userID,
 		NewPassword: req.NewPassword,
 		SignKey:     req.SignKey,
-		IP:          c.IP(),
 		RequestID:   middleware.GetRequestID(c),
 	})
 	if err != nil {

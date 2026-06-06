@@ -53,8 +53,6 @@ func mapError(err error) (int, string) {
 		return fiber.StatusBadRequest, "sign key is invalid or expired"
 	case domain.ErrSignKeyUserMismatch:
 		return fiber.StatusForbidden, "sign key does not belong to this user"
-	case domain.ErrRateLimitExceeded:
-		return fiber.StatusTooManyRequests, "rate limit exceeded"
 	case domain.ErrPasswordEmpty:
 		return fiber.StatusBadRequest, "password must not be empty"
 	case domain.ErrInvalidCredentials:

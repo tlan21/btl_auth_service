@@ -3,7 +3,6 @@ package usecase
 import (
 	"context"
 	"fmt"
-	"time"
 
 	"auth_service_tryon/internal/domain"
 	outbound "auth_service_tryon/internal/port/outbound"
@@ -14,16 +13,13 @@ import (
 
 // ResetPassword allows a user to set a new password after sign_key verification.
 // Requires a valid sign_key bound to the user_id (rule #17).
-// Rate limited per IP (rule #18).
 type ResetPassword struct {
 	userRepo    outbound.UserRepository
 	cacheRepo   outbound.CacheRepository
 	signKeyRepo outbound.SignKeyRepository
 	tokenRepo   outbound.TokenRepository
 	sessionRepo outbound.SessionDeviceRepository
-	rateLimiter outbound.RateLimiter
 	log         *logger.Logger
-	rateLimit   int
 }
 
 // NewResetPassword constructs the ResetPassword use case.
@@ -33,9 +29,7 @@ func NewResetPassword(
 	signKeyRepo outbound.SignKeyRepository,
 	tokenRepo outbound.TokenRepository,
 	sessionRepo outbound.SessionDeviceRepository,
-	rateLimiter outbound.RateLimiter,
 	log *logger.Logger,
-	rateLimit int,
 ) *ResetPassword {
 	return &ResetPassword{
 		userRepo:    userRepo,
@@ -43,9 +37,7 @@ func NewResetPassword(
 		signKeyRepo: signKeyRepo,
 		tokenRepo:   tokenRepo,
 		sessionRepo: sessionRepo,
-		rateLimiter: rateLimiter,
 		log:         log,
-		rateLimit:   rateLimit,
 	}
 }
 
@@ -55,12 +47,6 @@ func (uc *ResetPassword) Execute(ctx context.Context, req dto.ResetPasswordReque
 
 	if req.NewPassword == "" {
 		return nil, domain.ErrPasswordEmpty
-	}
-
-	// Rate limit: max attempts/IP/15min (rule #18)
-	rateKey := fmt.Sprintf("reset_rate:%s", req.IP)
-	if _, err := uc.rateLimiter.Increment(ctx, rateKey, uc.rateLimit, 15*time.Minute); err != nil {
-		return nil, domain.ErrRateLimitExceeded
 	}
 
 	// Validate sign_key bound to this user_id (rule #17)
@@ -99,7 +85,7 @@ func (uc *ResetPassword) Execute(ctx context.Context, req dto.ResetPasswordReque
 	}
 
 	// Invalidate cache so next read picks fresh data (rule #9)
-	_ = uc.cacheRepo.InvalidateUser(ctx, user.Phone())
+	_ = uc.cacheRepo.InvalidateUser(ctx, user.ID())
 
 	uc.log.Info(fn, "password_reset", req.RequestID, "user_id", req.UserID)
 	return &dto.ResetPasswordResponse{Status: true, UUID: user.UUID()}, nil

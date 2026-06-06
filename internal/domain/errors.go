@@ -10,7 +10,6 @@ var (
 	ErrAccountDeleted           = errors.New("account deleted")
 	ErrSignKeyInvalid           = errors.New("sign key is invalid or expired")
 	ErrSignKeyUserMismatch      = errors.New("sign key does not belong to this user")
-	ErrRateLimitExceeded        = errors.New("rate limit exceeded")
 	ErrPasswordEmpty            = errors.New("password must not be empty")
 	ErrInvalidCredentials       = errors.New("phone or password is incorrect")
 	ErrAccountNotVerified       = errors.New("account phone is not verified")

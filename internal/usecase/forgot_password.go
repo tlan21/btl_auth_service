@@ -35,8 +35,8 @@ func (uc *ForgotPassword) Execute(ctx context.Context, req dto.ForgotPasswordReq
 	user, err := uc.userRepo.GetByEmail(ctx, req.Email)
 	if err != nil {
 		if errors.Is(err, domain.ErrUserNotFound) {
-			// Return generic message — don't leak whether email exists
-			return nil, domain.ErrInvalidCredentials
+			// Silent no-op — don't leak whether email exists (anti-enumeration)
+			return &dto.ForgotPasswordResponse{}, nil
 		}
 		return nil, err
 	}

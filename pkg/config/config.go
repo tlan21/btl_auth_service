@@ -20,7 +20,6 @@ type Config struct {
 	PostgresURL            string
 	RedisURL               string
 	RedisTokenURL          string
-	ResetPasswordRateLimit int
 	AccessTokenTTL         time.Duration
 	RefreshTokenTTL        time.Duration
 	UserActiveSessionLimit int
@@ -40,7 +39,6 @@ func Load() *Config {
 		PostgresURL:            getEnv("POSTGRES_URL", "postgres://postgres:postgres@localhost:5432/auth_tryon?sslmode=disable"),
 		RedisURL:               getEnv("REDIS_URL", "redis://localhost:6379"),
 		RedisTokenURL:          getEnv("REDIS_TOKEN_URL", "redis://localhost:6380"),
-		ResetPasswordRateLimit: getEnvInt("RESET_PASSWORD_RATE_LIMIT", 3),
 		AccessTokenTTL:         time.Duration(getEnvInt("ACCESS_TOKEN_TTL_SECONDS", 900)) * time.Second,
 		RefreshTokenTTL:        time.Duration(getEnvInt("REFRESH_TOKEN_TTL_SECONDS", 604800)) * time.Second,
 		UserActiveSessionLimit: getEnvInt("USER_ACTIVE_SESSION_LIMIT", 5),

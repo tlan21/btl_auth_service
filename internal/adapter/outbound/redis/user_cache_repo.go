@@ -35,8 +35,8 @@ func NewUserCacheRepo(rdb *redis.Client) *UserCacheRepo {
 	return &UserCacheRepo{rdb: rdb}
 }
 
-func (r *UserCacheRepo) GetUser(ctx context.Context, phone string) (*entity.UserAccount, error) {
-	key := fmt.Sprintf("user.:%s", phone)
+func (r *UserCacheRepo) GetUser(ctx context.Context, id int64) (*entity.UserAccount, error) {
+	key := fmt.Sprintf("user:%d", id)
 	val, err := r.rdb.Get(ctx, key).Result()
 	if err != nil {
 		if errors.Is(err, redis.Nil) {
@@ -75,11 +75,11 @@ func (r *UserCacheRepo) SetUser(ctx context.Context, u *entity.UserAccount, ttl 
 	if err != nil {
 		return fmt.Errorf("UserCacheRepo.SetUser: marshal: %w", err)
 	}
-	key := fmt.Sprintf("user.:%s", u.Phone())
+	key := fmt.Sprintf("user:%d", u.ID())
 	return r.rdb.Set(ctx, key, b, ttl).Err()
 }
 
-func (r *UserCacheRepo) InvalidateUser(ctx context.Context, phone string) error {
-	key := fmt.Sprintf("user.:%s", phone)
+func (r *UserCacheRepo) InvalidateUser(ctx context.Context, id int64) error {
+	key := fmt.Sprintf("user:%d", id)
 	return r.rdb.Del(ctx, key).Err()
 }
